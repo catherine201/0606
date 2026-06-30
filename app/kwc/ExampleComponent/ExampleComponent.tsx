@@ -5,10 +5,16 @@ import SlInput, { type SlInputEvent } from '@kdcloudjs/shoelace/dist/react/input
 import type SlInputElement from '@kdcloudjs/shoelace/dist/components/input/input.js';
 import styles from './ExampleComponent.module.scss';
 import logoUrl from './logo.png';
+import { formatDate } from '../utils/formatDate';
 
 function ExampleComponent() {
     const [count, setCount] = useState(0);
     const [value, setValue] = useState('');
+    const [currentDate, setCurrentDate] = useState('');
+
+    useEffect(() => {
+        setCurrentDate(formatDate(new Date()));
+    }, []);
 
     return (
         <div className={styles.container}>
@@ -61,6 +67,7 @@ function ExampleComponent() {
                     <SlIcon slot="prefix" name="plus-lg"></SlIcon>
                     <span className={styles['count-text']}>count is {count}</span>
                 </SlButton>
+                <p className={styles['date-text']}>{currentDate}</p>
                 <p>
           Edit <code>app/kwc/ExampleComponent/ExampleComponent.tsx</code> to get started
                 </p>
